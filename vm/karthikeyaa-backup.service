@@ -1,0 +1,8 @@
+[Unit]
+Description=Karthikeyaa Constructions database backup
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=DATA_DIR=/home/ubuntu/karthikeyaa-constructions/vm/data
+ExecStart=/usr/bin/python3 /home/ubuntu/karthikeyaa-constructions/vm/backup.py

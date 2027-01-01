@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { supabase } from './supabase';
+import { api } from './api';
 import './App.css';
 
 const PHONE_DISPLAY = '+91 9848081090';
@@ -21,7 +21,8 @@ export default function App() {
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState([]);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [adminToken, setAdminToken] = useState('');
+  const [adminToken, setAdminToken] = useState(() => api.savedToken());
+  const [setupNeeded, setSetupNeeded] = useState(false);
   const [adminPass, setAdminPass] = useState('');
   const [adminError, setAdminError] = useState('');
   const [filter, setFilter] = useState('all');
@@ -32,41 +33,43 @@ export default function App() {
   const [inquiries, setInquiries] = useState([]);
 
   const loadInquiries = async () => {
-    let { data, error } = await supabase.from('inquiries').select('*').order('created_at', { ascending: false });
-    if (error) { const r = await supabase.from('inquiries').select('*'); data = r.data; }
-    setInquiries(data || []);
+    try { setInquiries(await api.inquiries()); } catch { setInquiries([]); api.logout(); setAdminToken(''); }
   };
   useEffect(() => { if (adminToken) loadInquiries(); }, [adminToken]);
 
   const load = async () => {
-    const { data: p } = await supabase.from('projects').select('*');
-    const { data: s } = await supabase.from('services').select('*');
-    setProjects(p || []);
-    setServices(s || []);
+    try {
+      const [p, s] = await Promise.all([api.projects(), api.services()]);
+      setProjects(p || []);
+      setServices(s || []);
+    } catch { /* sections stay empty if API is down */ }
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); api.adminStatus().then(st => setSetupNeeded(st.setup_needed)).catch(()=>{}); }, []);
 
   const submit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-    const { error } = await supabase.from('inquiries').insert([form]);
-    if (!error) { setStatus('sent'); setForm({name:'',email:'',phone:'',message:''}); }
-    else setStatus('error');
+    try { await api.sendInquiry(form); setStatus('sent'); setForm({name:'',email:'',phone:'',message:''}); }
+    catch { setStatus('error'); }
   };
 
   const addProject = async (e) => {
     e.preventDefault();
-    if (editingId) {
-      const { data } = await supabase.from('projects').update(adminForm).eq('id', editingId).select();
-      if (data) { setProjects(prev=>prev.map(x=>x.id===editingId?data[0]:x)); setEditingId(null); setAdminForm({ title:'', category:'Commercial', year:new Date().getFullYear(), status:'ongoing', image:'' }); }
-      return;
-    }
-    const { data } = await supabase.from('projects').insert([adminForm]).select();
-    if (data) { setProjects(prev=>[...prev, data[0]]); setAdminForm({ title:'', category:'Commercial', year:new Date().getFullYear(), status:'ongoing', image:'' }); }
+    try {
+      if (editingId) {
+        const updated = await api.updateProject(editingId, adminForm);
+        setProjects(prev=>prev.map(x=>x.id===editingId?updated:x));
+        setEditingId(null);
+      } else {
+        const created = await api.addProject(adminForm);
+        setProjects(prev=>[...prev, created]);
+      }
+      setAdminForm({ title:'', category:'Commercial', year:new Date().getFullYear(), status:'ongoing', image:'' });
+    } catch (err) { alert(err.message); }
   };
   const editProject = (p) => { setEditingId(p.id); setAdminForm({ title:p.title, category:p.category, year:p.year, status:p.status, image:p.image }); };
-  const delProject = async (id) => { await supabase.from('projects').delete().eq('id', id); setProjects(prev=>prev.filter(p=>p.id!==id)); };
-  const delInquiry = async (id) => { await supabase.from('inquiries').delete().eq('id', id); setInquiries(prev=>prev.filter(q=>q.id!==id)); };
+  const delProject = async (id) => { try { await api.deleteProject(id); setProjects(prev=>prev.filter(p=>p.id!==id)); } catch (err) { alert(err.message); } };
+  const delInquiry = async (id) => { try { await api.deleteInquiry(id); setInquiries(prev=>prev.filter(q=>q.id!==id)); } catch (err) { alert(err.message); } };
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState('');
   const [pwForm, setPwForm] = useState({ current:'', next:'', confirm:'' });
@@ -75,21 +78,21 @@ export default function App() {
     e.preventDefault();
     if (pwForm.next !== pwForm.confirm) { setPwMsg('New passwords do not match.'); return; }
     if (pwForm.next.length < 6) { setPwMsg('New password must be at least 6 characters.'); return; }
-    const { data, error } = await supabase.rpc('change_admin_password', { old_p: pwForm.current, new_p: pwForm.next });
-    if (error) { setPwMsg('Password change is not set up yet. Please try again later.'); return; }
-    if (data) { setPwMsg('Password changed. Use the new password next time you log in.'); setPwForm({ current:'', next:'', confirm:'' }); }
-    else setPwMsg('Current password is wrong.');
+    try {
+      await api.changePassword(pwForm.current, pwForm.next);
+      setPwMsg('Password changed. Please log in again with the new password.');
+      setPwForm({ current:'', next:'', confirm:'' });
+      api.logout(); setAdminToken('');
+    } catch (err) { setPwMsg(err.message); }
   };
   const uploadImage = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true); setUploadMsg('Uploading...');
-    const ext = file.name.split('.').pop();
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-    const { error } = await supabase.storage.from('project-images').upload(path, file);
-    if (error) { setUploadMsg('Upload failed: ' + error.message); setUploading(false); return; }
-    const { data } = supabase.storage.from('project-images').getPublicUrl(path);
-    setAdminForm(f => ({ ...f, image: data.publicUrl }));
+    try {
+      const { url } = await api.upload(file);
+      setAdminForm(f => ({ ...f, image: url }));
+    } catch (err) { setUploadMsg('Upload failed: ' + err.message); setUploading(false); return; }
     setUploadMsg('Uploaded. Click Add/Update Project to save it.');
     setUploading(false);
   };
@@ -104,22 +107,22 @@ export default function App() {
           {adminToken && (
             <div className="admin-nav-actions">
               <a href="/" className="btn btn-outline">View Site</a>
-              <button className="btn btn-outline" type="button" onClick={()=>{setAdminToken(''); setAdminPass('');}}>Logout</button>
+              <button className="btn btn-outline" type="button" onClick={()=>{api.logout(); setAdminToken(''); setAdminPass('');}}>Logout</button>
             </div>
           )}
         </header>
         {!adminToken ? (
           <main className="admin-main">
             <div className="admin-panel admin-login">
-              <h1>Admin Login</h1>
-              <p className="sub">Sign in to manage projects, enquiries and settings.</p>
-              <form onSubmit={async e=>{e.preventDefault(); setAdminError(''); const { data, error } = await supabase.rpc('check_admin_password', { p: adminPass }); if (data) setAdminToken('ok'); else setAdminError(error ? 'Login is not set up yet. Please try again later.' : 'Wrong password. Try again.');}} className="form admin-form">
+              <h1>{setupNeeded ? 'Set Admin Password' : 'Admin Login'}</h1>
+              <p className="sub">{setupNeeded ? 'First time setup: choose the admin password for this website.' : 'Sign in to manage projects, enquiries and settings.'}</p>
+              <form onSubmit={async e=>{e.preventDefault(); setAdminError(''); try { if (setupNeeded) { await api.setup(adminPass); setSetupNeeded(false); } setAdminToken(await api.login(adminPass)); } catch (err) { setAdminError(err.message); }}} className="form admin-form">
                 <div className="field">
                   <label htmlFor="admin-password">Password</label>
-                  <input id="admin-password" type="password" placeholder="Enter admin password" value={adminPass} onChange={e=>setAdminPass(e.target.value)} />
+                  <input id="admin-password" type="password" placeholder={setupNeeded ? "Choose a password (min 6 characters)" : "Enter admin password"} value={adminPass} onChange={e=>setAdminPass(e.target.value)} />
                 </div>
                 {adminError && <p className="err">{adminError}</p>}
-                <button className="btn btn-primary" type="submit">Login</button>
+                <button className="btn btn-primary" type="submit">{setupNeeded ? "Set Password & Login" : "Login"}</button>
               </form>
             </div>
           </main>

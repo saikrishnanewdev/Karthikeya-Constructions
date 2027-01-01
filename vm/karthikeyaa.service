@@ -1,0 +1,17 @@
+[Unit]
+Description=Karthikeyaa Constructions website (local SQLite)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/karthikeyaa-constructions/vm
+Environment=HOST=10.8.0.1
+Environment=PORT=8130
+Environment=DATA_DIR=/home/ubuntu/karthikeyaa-constructions/vm/data
+Environment=DIST_DIR=/home/ubuntu/karthikeyaa-constructions/client/dist
+ExecStart=/usr/bin/python3 /home/ubuntu/karthikeyaa-constructions/vm/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
