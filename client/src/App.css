@@ -8,7 +8,7 @@ body{font-family:'Outfit',ui-sans-serif,sans-serif;color:var(--color-1);backgrou
 .container{max-width:1200px;margin:0 auto;padding:0 24px}
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 24px;background:var(--color-6);border-bottom:1px solid var(--color-5)}
 .logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1;color:var(--color-2);white-space:nowrap}
-.logo-img{display:block;height:48px;width:auto;max-width:100%}
+.logo-img{display:block;height:48px;width:auto;max-width:100%;margin-top:6px}
 .footer-logo{height:60px;margin:0 auto 16px}
 .logo-text span{color:var(--color-4)}
 .nav-links{display:flex;gap:32px;align-items:center}
