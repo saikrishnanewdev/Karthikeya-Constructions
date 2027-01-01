@@ -1,17 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 84" role="img" aria-label="Karthikeyaa Constructions">
-  <!-- KC mark with house roof, recreated from the company logo -->
-  <path d="M6 30 L52 6 L98 30" fill="none" stroke="#123E7A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M74 17 V8 h8 v15" fill="none" stroke="#123E7A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#0B84E5">
-    <rect x="47" y="24" width="6" height="6"/>
-    <rect x="55" y="24" width="6" height="6"/>
-    <rect x="47" y="32" width="6" height="6"/>
-    <rect x="55" y="32" width="6" height="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-label="Karthikeyaa Constructions">
+  <!-- Exact-replica recreation of the Karthikeyaa Constructions logo -->
+  <!-- Buildings behind K -->
+  <g fill="none" stroke="#1B3A6B" stroke-width="9" stroke-linejoin="round">
+    <path d="M86 142 V56 L108 44 V152"/>
+    <path d="M114 142 V38 L138 26 V152"/>
+    <path d="M144 142 V64 L164 54 V152"/>
   </g>
-  <text x="4" y="76" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#123E7A">K</text>
-  <text x="44" y="76" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#0B84E5">C</text>
+  <!-- K -->
+  <g fill="#1B3A6B">
+    <rect x="28" y="102" width="27" height="120"/>
+    <path d="M162 106 L84 162 L118 162 L190 106 Z"/>
+    <path d="M110 150 L170 222 L132 222 L82 166 Z"/>
+  </g>
+  <!-- C swoosh -->
+  <path d="M332 100 H232 A58 58 0 1 0 232 216 H308" fill="none" stroke="#0B6FD6" stroke-width="25"/>
+  <!-- House roof -->
+  <path d="M228 112 L446 16 L694 142 L662 142 L446 48 L256 112 Z" fill="#1B3A6B"/>
+  <!-- Window -->
+  <g fill="#0B6FD6">
+    <rect x="458" y="80" width="26" height="26"/>
+    <rect x="489" y="80" width="26" height="26"/>
+    <rect x="458" y="111" width="26" height="26"/>
+    <rect x="489" y="111" width="26" height="26"/>
+  </g>
   <!-- Wordmark -->
-  <text x="104" y="42" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="30" font-weight="800" textLength="244" lengthAdjust="spacingAndGlyphs" fill="#123E7A">KARTHIKEYAA</text>
-  <rect x="104" y="52" width="244" height="21" fill="#0B84E5"/>
-  <text x="226" y="67" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">CONSTRUCTIONS</text>
+  <text x="286" y="176" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="800" textLength="458" lengthAdjust="spacingAndGlyphs" fill="#1B3A6B">KARTHIKEYAA</text>
+  <rect x="282" y="188" width="462" height="34" fill="#0B6FD6"/>
+  <text x="513" y="213" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" textLength="428" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">CONSTRUCTIONS</text>
 </svg>
