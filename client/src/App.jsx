@@ -99,10 +99,7 @@ export default function App() {
       <div className="app admin">
         <header className="nav admin-nav">
           <div className="logo">
-            <span className="logo-mark" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M12 7v.01" /></svg>
-            </span>
-            <span className="logo-text">Karthikeya <span>Constructions</span></span>
+          <img className="logo-img" src="/logo.svg" alt="Karthikeyaa Constructions" />
           </div>
           {adminToken && (
             <div className="admin-nav-actions">
@@ -130,7 +127,7 @@ export default function App() {
           <main className="admin-main">
             <div className="admin-title">
               <h1>Admin Dashboard</h1>
-              <p>Manage projects, customer enquiries and settings for Karthikeya Constructions.</p>
+              <p>Manage projects, customer enquiries and settings for Karthikeyaa Constructions.</p>
             </div>
             <div className="admin-stats">
               <div className="stat"><b>{projects.length}</b><span>Total Projects</span></div>
@@ -255,10 +252,7 @@ export default function App() {
     <div className="app">
       <header className="nav">
         <div className="logo">
-          <span className="logo-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M12 7v.01" /></svg>
-          </span>
-          <span className="logo-text">Karthikeya <span>Constructions</span></span>
+          <img className="logo-img" src="/logo.svg" alt="Karthikeyaa Constructions" />
         </div>
         <button
           type="button"
@@ -283,7 +277,7 @@ export default function App() {
       <section className="hero">
         <div className="hero-text">
           <h1>Building Tomorrow's Landmarks, Today.</h1>
-          <p>Karthikeya Constructions delivers end-to-end residential, commercial and industrial construction with precision engineering.</p>
+          <p>Karthikeyaa Constructions delivers end-to-end residential, commercial and industrial construction with precision engineering.</p>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-primary">Start Your Project</a>
             <a href="#projects" className="btn btn-outline">View Our Work</a>
@@ -370,21 +364,22 @@ export default function App() {
         <div className="section-head"><h2>Meet the Founder</h2></div>
         <div className="card">
           <p className="about-name">Raj Kumar</p>
-          <p className="about-role">Founder &amp; Civil Engineer, Karthikeya Constructions</p>
-          <p>Raj Kumar leads Karthikeya Constructions — residential, commercial and industrial construction in Hyderabad, delivered with quality, safety, and on-time completion. He is the main contact person for all project enquiries.</p>
+          <p className="about-role">Founder &amp; Civil Engineer, Karthikeyaa Constructions</p>
+          <p>Raj Kumar leads Karthikeyaa Constructions — residential, commercial and industrial construction in Hyderabad, delivered with quality, safety, and on-time completion. He is the main contact person for all project enquiries.</p>
           <p>Mobile: <a href={PHONE_LINK}>{PHONE_DISPLAY}</a></p>
           <p>Address: Hyderabad</p>
         </div>
       </section>
 
       <footer>
+        <img className="logo-img footer-logo" src="/logo.svg" alt="Karthikeyaa Constructions" />
         <nav className="footer-links" aria-label="Footer">
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
         <p>Call: <a href={PHONE_LINK}>{PHONE_DISPLAY}</a> · Hyderabad</p>
-        <p>© 2026 Karthikeya Constructions. All rights reserved.</p>
+        <p>© 2027 Karthikeyaa Constructions. All rights reserved.</p>
       </footer>
     </div>
   );
