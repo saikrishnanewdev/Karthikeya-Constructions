@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 84" role="img" aria-label="Karthikeyaa Constructions">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 84" role="img" aria-label="Karthikeyaa Constructions">
   <!-- KC mark with house roof, recreated from the company logo -->
   <path d="M6 30 L52 6 L98 30" fill="none" stroke="#123E7A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M74 17 V8 h8 v15" fill="none" stroke="#123E7A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -11,7 +11,7 @@
   <text x="4" y="76" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#123E7A">K</text>
   <text x="44" y="76" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#0B84E5">C</text>
   <!-- Wordmark -->
-  <text x="104" y="42" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="31" font-weight="800" letter-spacing="1" fill="#123E7A">KARTHIKEYAA</text>
-  <rect x="104" y="52" width="240" height="21" fill="#0B84E5"/>
-  <text x="224" y="67" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="7" fill="#FFFFFF">CONSTRUCTIONS</text>
+  <text x="104" y="42" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="30" font-weight="800" textLength="244" lengthAdjust="spacingAndGlyphs" fill="#123E7A">KARTHIKEYAA</text>
+  <rect x="104" y="52" width="244" height="21" fill="#0B84E5"/>
+  <text x="226" y="67" text-anchor="middle" font-family="Outfit, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF">CONSTRUCTIONS</text>
 </svg>
